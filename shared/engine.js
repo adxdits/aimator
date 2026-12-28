@@ -21,6 +21,7 @@ export const AE_LABEL_COLORS = {
 export const AE_LABEL_NAMES = Object.keys(AE_LABEL_COLORS);
 
 export const LAYER_TYPES = [
+  'sakugaCut',
   'celSequence',
   'video',
   'image',
@@ -145,6 +146,17 @@ export function defaultPropsForType(type, comp = { width: 1920, height: 1080 }, 
       keyThreshold: 42,
       parallax: 1,
       flipX: 1,
+    };
+  }
+
+  if (type === 'sakugaCut') {
+    return {
+      ...base,
+      x: cx,
+      y: cy,
+      primaryColor: '#b8252f',
+      secondaryColor: '#48d6ff',
+      sceneStyle: subtype || 'stormDuel',
     };
   }
 
@@ -300,8 +312,10 @@ export function defaultPropsForType(type, comp = { width: 1920, height: 1080 }, 
 
 export function defaultLabelColorForType(type) {
   switch (type) {
-    case 'celSequence':
+    case 'sakugaCut':
       return 'red';
+    case 'celSequence':
+      return 'orange';
     case 'image':
       return 'seafoam';
     case 'character':

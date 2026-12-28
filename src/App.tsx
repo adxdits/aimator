@@ -33,13 +33,13 @@ function cloneProject(p: Project): Project {
 }
 
 export const App: React.FC = () => {
-  const [project, setProject] = useState<Project>(() => buildTemplate('toei-sakuga-slash') as Project);
+  const [project, setProject] = useState<Project>(() => buildTemplate('native-60fps-sakuga') as Project);
   const [playback, setPlayback] = useState<PlaybackState>({
-    time: 0.62,
+    time: 0.0,
     playing: true,
     loop: true,
   });
-  const [selectedLayerId, setSelectedLayerId] = useState<string | null>('cel_swordsman');
+  const [selectedLayerId, setSelectedLayerId] = useState<string | null>('sakuga_main');
   const [selectedKf, setSelectedKf] = useState<SelectedKeyframeRef | null>(null);
   const [toolMode, setToolMode] = useState<ToolMode>('select');
   const [focusedPanel, setFocusedPanel] = useState<'left' | 'viewport' | 'right' | 'timeline'>('viewport');

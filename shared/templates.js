@@ -2,6 +2,39 @@ import { applyOperation } from './operations.js';
 import { createEmptyProject } from './engine.js';
 
 export const TEMPLATES = {
+  'native-60fps-sakuga': {
+    name: 'Stormy Sunset Ronin — 60fps 5-Cut Sakuga',
+    description: '100% original Aimator 60fps 2D cel animation: 5 camera cuts, rolling 3-layer ocean waves, pouring rain, wind-simulated cape & hair, 60fps curved katana energy ribbon, dual B&W sumi impact frames & skid landing.',
+    build: () => {
+      const base = createEmptyProject({
+        name: 'Stormy Sunset Ronin (5-Cut Sakuga)',
+        compName: 'EP01_StormClash_24fps',
+        width: 1920,
+        height: 1080,
+        fps: 24,
+        duration: 10.5,
+        backgroundColor: '#0c0d12',
+      });
+      const res = applyOperation(base, {
+        op: 'batch',
+        operations: [
+          {
+            op: 'add_layer',
+            id: 'sakuga_main',
+            name: '5-Cut 60fps Stormy Ronin Sakuga',
+            layerType: 'sakugaCut',
+            labelColor: 'red',
+            primaryColor: '#b8252f',
+            secondaryColor: '#48d6ff',
+            inTime: 0,
+            outTime: 10.5,
+          },
+        ],
+      });
+      return res.project;
+    },
+  },
+
   'toei-sakuga-slash': {
     name: 'Toei / WIT 14-Frame Fluid Sakuga Cut',
     description: 'Mature WIT/Toei hand-drawn sakuga (12 sequential genga cels + 2 inverted B&W sumi-ink impact frames = 14 unique drawings in 1.5s on 2s & 1s) with foot-pin alignment, overlapping cloth settle, embers, and camera shake.',

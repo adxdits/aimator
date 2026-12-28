@@ -1,4 +1,5 @@
 export type LayerType =
+  | 'sakugaCut'
   | 'celSequence'
   | 'video'
   | 'image'

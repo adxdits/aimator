@@ -17,6 +17,7 @@ import {
   type CelKeyMode,
   type SlicedCel,
 } from './celMediaCache';
+import { renderSakugaCut } from './sakugaEngine';
 
 const pathLengthCache = new Map<string, number>();
 
@@ -237,7 +238,7 @@ export function hitTestLayer(
   const layerMap = new Map(project.layers.map((l) => [l.id, l]));
   for (let i = 0; i < project.layers.length; i++) {
     const layer = project.layers[i];
-    if (layer.locked || layer.type === 'backdrop' || layer.type === 'cel') continue;
+    if (layer.locked || layer.type === 'backdrop' || layer.type === 'cel' || layer.type === 'sakugaCut') continue;
     if (layer.type === 'image' && layer.props.fit === 'cover') continue;
     if (layer.type === 'animeFx' && (layer.props.fxKind === 'speedLines' || layer.props.fxKind === 'impactFlash')) {
       continue;
@@ -291,6 +292,13 @@ function drawLayersPass(
     ctx.globalAlpha = opacity;
     if (p.blendMode && p.blendMode !== 'source-over') {
       ctx.globalCompositeOperation = String(p.blendMode) as GlobalCompositeOperation;
+    }
+
+    if (layer.type === 'sakugaCut') {
+      const localSec = Math.max(0, time - Number(layer.inTime ?? 0));
+      renderSakugaCut(ctx, width, height, localSec, p);
+      ctx.restore();
+      continue;
     }
 
     if (layer.type === 'backdrop') {
@@ -644,7 +652,7 @@ export function renderComposition(
   if (options.showOverlays && options.selectedLayerId) {
     const layerMap = new Map(project.layers.map((l) => [l.id, l]));
     const sel = layerMap.get(options.selectedLayerId);
-    if (sel && sel.type !== 'backdrop' && sel.type !== 'cel') {
+    if (sel && sel.type !== 'backdrop' && sel.type !== 'cel' && sel.type !== 'sakugaCut') {
       const p = evaluateLayerProps(sel, time) as LayerProps;
       const m = getWorldMatrix(sel, layerMap, time);
       const b = getLayerLocalBounds(sel, p);

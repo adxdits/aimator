@@ -322,6 +322,40 @@ export const RightPanel: React.FC<RightPanelProps> = ({
           </>
         ) : (
           <>
+            {/* NATIVE 60FPS SAKUGA CUT INSPECTOR */}
+            {selectedLayer.type === 'sakugaCut' && (
+              <div className="ae-section">
+                <div className="ae-section-header">
+                  <span>60fps Sakuga Scene Colors</span>
+                </div>
+                <div className="ae-section-body">
+                  <div className="ae-prop-row">
+                    <span className="ae-prop-label">Coat / Blade</span>
+                    <div className="ae-prop-controls">
+                      <input
+                        type="color"
+                        className="ae-color-swatch"
+                        title="Haori Coat Color"
+                        value={String(evaluated.primaryColor || '#b8252f')}
+                        onChange={(e) =>
+                          onUpdateLayerPropAtTime(selectedLayer.id, 'primaryColor', e.target.value)
+                        }
+                      />
+                      <input
+                        type="color"
+                        className="ae-color-swatch"
+                        title="Katana Slash / Lightning Accent"
+                        value={String(evaluated.secondaryColor || '#48d6ff')}
+                        onChange={(e) =>
+                          onUpdateLayerPropAtTime(selectedLayer.id, 'secondaryColor', e.target.value)
+                        }
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* HAND-DRAWN SAKUGA CEL SEQUENCE & JAPANESE X-SHEET INSPECTOR */}
             {(selectedLayer.type === 'celSequence' || selectedLayer.type === 'image') && (
               <>

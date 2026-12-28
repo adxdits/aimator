@@ -715,9 +715,9 @@ server.tool(
 
 server.tool(
   'aimator_load_template',
-  'Load a built-in anime scene (toei-sakuga-slash hand-drawn Toei/WIT cut, one-piece-punch, katana-slash, power-up-aura, anime-dialogue, blank).',
+  'Load a built-in anime scene (native-60fps-sakuga, toei-sakuga-slash, one-piece-punch, katana-slash, power-up-aura, anime-dialogue, blank).',
   {
-    template: z.enum(['toei-sakuga-slash', 'one-piece-punch', 'katana-slash', 'power-up-aura', 'anime-dialogue', 'blank']),
+    template: z.enum(['native-60fps-sakuga', 'toei-sakuga-slash', 'one-piece-punch', 'katana-slash', 'power-up-aura', 'anime-dialogue', 'blank']),
   },
   async ({ template }) => {
     const res = await runOp({ op: 'load_template', template });

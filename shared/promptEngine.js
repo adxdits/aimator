@@ -60,6 +60,19 @@ export function interpretPromptLocally(prompt, project) {
     };
   }
 
+  // 1a. Native 60fps 5-Cut Fluid Anime Sakuga
+  if (/\b(60fps|5.?cut|storm|rain|ronin|smooth|fluid|sunset)\b/.test(lower)) {
+    const col = extractColor(raw);
+    const ops = [{ op: 'load_template', template: 'native-60fps-sakuga' }];
+    if (col) {
+      ops.push({ op: 'update_layer', layer: 'sakuga_main', props: { secondaryColor: col } });
+    }
+    return {
+      operations: ops,
+      reply: 'Directed a 100% original 60fps 5-cut stormy sunset ronin sakuga clash with rolling waves, rain, cloth physics, curved katana ribbon, and dual B&W impact frames!',
+    };
+  }
+
   // 1b. Real Hand-Drawn Toei / WIT Studio Sakuga Cut
   if (/\b(toei|wit|sakuga|hand.?drawn|genga|wano|egghead|studio quality)\b/.test(lower)) {
     const faster = /\b(fast|snappy|intense|hyper)\b/.test(lower);

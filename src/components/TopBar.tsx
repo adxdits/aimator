@@ -260,9 +260,15 @@ export const TopBar: React.FC<TopBarProps> = ({
                   <div className="ae-dropdown">
                     <button
                       className="ae-dropdown-item"
+                      onClick={() => runMenuAction(() => onLoadTemplate('native-60fps-sakuga'))}
+                    >
+                      <span>★ Stormy Sunset Ronin (60fps 5-Cut)</span>
+                    </button>
+                    <button
+                      className="ae-dropdown-item"
                       onClick={() => runMenuAction(() => onLoadTemplate('toei-sakuga-slash'))}
                     >
-                      <span>★ Toei / WIT Hand-Drawn Sakuga Cut</span>
+                      <span>Genga Sheet Cut (14-Frame)</span>
                     </button>
                     <div className="ae-dropdown-sep" />
                     <button

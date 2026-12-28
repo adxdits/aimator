@@ -43,7 +43,7 @@ function loadInitialProject() {
   } catch (err) {
     console.warn('[aimator] Could not read saved current project, loading default template:', err.message);
   }
-  const initial = buildTemplate('toei-sakuga-slash');
+  const initial = buildTemplate('native-60fps-sakuga');
   saveCurrentProject(initial);
   return initial;
 }
@@ -265,7 +265,7 @@ wss.on('connection', (ws) => {
 
 function requestUiCapture({ time = 0, times = null, width = 960, height = null }) {
   return new Promise((resolve, reject) => {
-    const active = [...uiClients].find((c) => c.readyState === 1);
+    const active = [...uiClients].reverse().find((c) => c.readyState === 1);
     if (!active) {
       reject(new Error('No live Aimator UI browser tab connected'));
       return;
