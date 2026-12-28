@@ -1,0 +1,5 @@
+node_modules/
+dist/
+projects/*.aimator.json
+.DS_Store
+*.log
