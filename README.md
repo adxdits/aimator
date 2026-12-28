@@ -1,6 +1,6 @@
 # Aimator
 
-AI-native **2D anime animation studio** styled after Adobe After Effects (flat dark UI, zero gradients) — built for **Claude, Antigravity, Cursor, or any AI** via MCP.
+AI-native **2D anime animation studio** styled after Adobe After Effects (flat dark UI, zero gradients) built for **Claude, Antigravity, Cursor, or any AI** via MCP.
 
 ![Aimator Demo](docs/demo.gif)
 
